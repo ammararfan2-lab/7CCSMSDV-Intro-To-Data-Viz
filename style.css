@@ -1,0 +1,140 @@
+/* Basic styling for the background*/
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background: #fdfafa;
+}
+
+/* Styling for the interaction control panel */
+#interaction_controls {
+    padding: 12px;
+    background: white;
+    box-shadow: 0 0 6px rgba(0,0,0,0.1);  /* Box Shadows for depth */
+    border-radius: 10px;                  /* Rounded corners */
+    position: absolute;
+    top: 50px;                            /* Distance from top */
+    left: 50%;                            /* Center horizontally */
+    transform: translateX(-50%);          /* Perfect centering */
+    z-index: 10;                          /* Place above svg components */
+}
+
+/* Title Formatting for the visualization */
+#title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Basic styling for all SVG elements (map and pie) */
+svg {
+    width: 960px;
+    height: 700px;
+    display: block;                       /* Block-level element */
+    margin: 0 auto;                       /* Center horizontally */
+}
+
+/* Styling for map borough outlines */
+.borough {
+    stroke: #333;                         /* Dark grey border */
+    stroke-width: 1px;                    /* Border thickness */
+}
+
+/* Font size for legend text */
+.legend {
+    font-size: 12px;
+}
+
+
+/* Tooltip styling for when hovering over boroughs */
+.tooltip {
+    position: absolute;
+    background: white;
+    border: 1px solid #000000;
+    padding: 6px;
+    border-radius: 4px;                   /* Rounded corners */
+    box-shadow: 0 0 4px rgba(0,0,0,0.3);
+    font-size: 13px;
+    pointer-events: none;                 /* Let mouse events pass through */
+    display: none;                        /* Hidden by default */
+}
+
+/* Styling for the popup pie chart container */
+#pieContainer {
+    display: none;                        /* Hidden by default */
+    position: absolute;
+    top: 170px;
+    left: 50%;
+    transform: translateX(-50%);          /* Center horizontally */
+    background: white;
+    padding: 20px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.2);
+    border-radius: 10px;
+    align-content: center;
+}
+
+/* Button styling for closing the pie chart */
+#closePie {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #b53434;
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;  /* cursor pointer occurs when mouse hover over the button */
+}
+
+/* Title formatting the pie chart */
+#pieTitle {
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Text styling for pie chart legend items*/
+.pieLegendItem {
+    font-size: 12px;
+}
+
+/* Flexbox row layout for the slider and play button */
+.slider-play-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Styling for the play/pause button */
+#playBtn {
+    padding: 6px 14px;
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+/* Styling for hover over play button*/
+#playBtn:hover {
+    background-color: #005fa3;
+}
+
+
+#vizDescription {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    text-align: center;
+    font-size: 14px;
+    font-style: italic;
+    max-width: 50%;
+    z-index: 5; /* lower z-index than pieContainer */
+    /*pointer-events: none; !* Makes it non-blocking for clicks *!*/
+}

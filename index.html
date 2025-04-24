@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>London Crime Choropleth Map</title>
+    <!-- Linking to external stylesheet for layout and styling -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<!-- Main heading at the top of the page -->
+<div id="title">London Crime Statistics by Borough and Year (2010–2022)</div>
+
+<!-- Interaction controls: dropdown + year slider + play button -->
+<div id="interaction_controls">
+    <!-- Dropdown to select major crime type -->
+    <label><strong>Select Crime Type:</strong>
+        <select id="crimeTypeSelect"></select>
+    </label>
+    <br><br>
+
+    <!-- Year slider and play button in one horizontal row -->
+    <div class="slider-play-row">
+        <label><strong>Year:</strong></label>
+        <input type="range" id="yearSlider" min="2010" max="2022" step="1" value="2010">
+        <span id="yearLabel">2010</span> <!-- Displays current year selected -->
+        <button id="playBtn">Play</button> <!-- Starts/stops the year animation -->
+    </div>
+</div>
+
+
+<!-- Tooltip shown when hovering over a borough on the map -->
+<div id="tooltip" class="tooltip"></div>
+
+<!-- Main SVG canvas for rendering the choropleth map -->
+<svg id="mapSvg"></svg>
+
+<!-- Container for pie chart view (hidden by default) -->
+<div id="pieContainer">
+    <!-- Pie chart Title that updates to show selected borough,crime & year -->
+    <div id="pieTitle"></div>
+    <!-- Close button to return to map view -->
+    <button id="closePie">X</button>
+    <!-- SVG container where the pie chart is drawn -->
+    <svg id="pieSvg" width="700" height="500"></svg>
+
+</div>
+
+<!-- Loading D3.js v7 -->
+<script src="https://d3js.org/d3.v7.min.js"></script>
+
+<!-- Linking to external JavaScript file for all interactive logic -->
+<script src="script.js"></script>
+
+</body>
+
+<!-- Footer description about the visualization -->
+
+<!-- Footer description about the visualization -->
+<div id="vizDescription">
+    <small>
+        This interactive D3.js-based visualization presents crime statistics across London boroughs from 2010 to 2022.
+        Users can explore spatial trends via an animated choropleth map, filter by crime type, and observe temporal change using a year slider or playback animation.
+        Hovering over a borough displays a tooltip with total offence counts, while clicking reveals a doughnut chart showing the subcategory breakdown for that area and year.
+        Crime data is aggregated annually from publicly available datasets published by the
+        <a href="https://data.london.gov.uk/dataset/recorded_crime_summary" >Metropolitan Police Service</a>, and geographic boundaries were extracted from open source
+        <a href="https://github.com/gitbush/london-boroughs/blob/master/static/data/boroughsGeo.json" >London Borough GeoJSON data </a> and reprojected to WGS84 format using
+        <a href="https://geojson.io/#map=2/0/20" >geojson.io</a>.
+    </small>
+</div>
+
+</html>
