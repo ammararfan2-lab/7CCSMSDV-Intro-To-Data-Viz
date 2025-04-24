@@ -33,16 +33,58 @@ The tool integrates a choropleth map with a responsive doughnut chart, enabling 
 
 ---
 
+## Project Structure
+
+```bash
+7CCSMSDV-Intro-To-Data-Viz/
+│
+├── assets/                                         # Raw and processed datasets
+│   ├── MPS_Historical_Coordinates.csv              # Original  Dataset
+│   ├── MPS_Historical_Long_With_Coordinates.csv    # Preprocessed Dataset
+│   ├── london_boroughs.geojson                     # Original Borough File
+│   └── london_boroughs_wgs84.geojson               # Processed the GeoJson Boroguh file through geojson.io
+│
+├── index.html                         # Main HTML structure
+├── style.css                          # Styling and layout definitions
+├── script.js                          # D3.js logic for choropleth and pie chart
+├── README.md                          # Project documentation (this file)
+└── LICENSE                            # Usage and licensing terms
+```
+
+---
+
 ## Data Sources
 
-- ** London Crime Data:**  
+- **London Crime Data:**  
   Borough-level crime statistics were obtained from the [Metropolitan Police Service](https://data.london.gov.uk/dataset/recorded_crime_summary), accessed through the [Greater London Authority's open data portal](https://data.london.gov.uk/). These datasets contain annual offence counts categorized by crime type and borough, covering the period from 2010 to 2022.
 
 - **London Geospatial Data:**  
   Geographic boundary data for the 32 London boroughs was sourced from an open-access [GeoJSON repository](https://github.com/gitbush/london-boroughs/blob/master/static/data/boroughsGeo.json). The file was reprojected into the standard WGS84 coordinate system using [geojson.io](https://geojson.io/#map=2/0/20) to ensure compatibility with web-based geographic visualization tools.
   
 ---
+## Cloning Instructions
 
+```bash
+# Step 1: Clone the repository
+git clone https://github.com/YourUsername/7CCSMSDV-Intro-To-Data-Viz.git
+
+# Step 2: Navigate into the project folder
+cd 7CCSMSDV-Intro-To-Data-Viz
+
+# Step 3: Start a local development server
+# Option A: Using Python 3
+python3 -m http.server
+
+# Option B: Using Node.js
+# Install if needed:
+# npm install -g http-server
+# Then run:
+http-server
+
+# Step 4: Open the project in your browser
+# Go to: http://localhost:8000
+```
+---
 
 ## Author
 
