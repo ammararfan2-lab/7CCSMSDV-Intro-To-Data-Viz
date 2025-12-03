@@ -32,6 +32,9 @@ The tool integrates a choropleth map with a responsive doughnut chart, enabling 
   Clicking a borough reveals a subcategory breakdown (e.g., burglary, robbery) for that borough and year.
 
 ---
+## Demo
+
+The Demo for this project can be found on this link: https://github.kcl.ac.uk/pages/k24101560/7CCSMSDV-Intro-To-Data-Viz/
 
 ## Project Structure
 
